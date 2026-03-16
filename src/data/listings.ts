@@ -17,6 +17,7 @@ export interface Listing {
   createdAt: string;
   color?: string;
   source?: 'seller' | 'clearout';
+  gender?: 'women' | 'men' | 'unisex';
 }
 
 export const SAMPLE_LISTINGS: Listing[] = [
@@ -43,6 +44,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 2 * 86400000).toISOString(),
     color: 'Blue',
     source: 'seller',
+    gender: 'women',
   },
   {
     id: 'sample-2',
@@ -67,6 +69,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 5 * 86400000).toISOString(),
     color: 'Pink',
     source: 'clearout',
+    gender: 'women',
   },
   {
     id: 'sample-3',
@@ -91,6 +94,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 1 * 86400000).toISOString(),
     color: 'Blue',
     source: 'seller',
+    gender: 'unisex',
   },
   {
     id: 'sample-4',
@@ -115,6 +119,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 3 * 86400000).toISOString(),
     color: 'White',
     source: 'clearout',
+    gender: 'unisex',
   },
   {
     id: 'sample-5',
@@ -139,6 +144,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 7 * 86400000).toISOString(),
     color: 'Black',
     source: 'seller',
+    gender: 'women',
   },
   {
     id: 'sample-6',
@@ -163,6 +169,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 4 * 86400000).toISOString(),
     color: 'Multicolor',
     source: 'clearout',
+    gender: 'women',
   },
   {
     id: 'sample-7',
@@ -187,6 +194,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 6 * 86400000).toISOString(),
     color: 'Beige',
     source: 'seller',
+    gender: 'men',
   },
   {
     id: 'sample-8',
@@ -211,6 +219,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     createdAt: new Date(Date.now() - 10 * 86400000).toISOString(),
     color: 'Navy',
     source: 'clearout',
+    gender: 'men',
   },
 ];
 

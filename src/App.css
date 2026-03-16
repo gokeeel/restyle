@@ -3659,3 +3659,259 @@ body {
   background: #333;
 }
 
+/* ===== WISHLIST BADGE (HEADER) ===== */
+.wishlist-btn {
+  position: relative;
+}
+
+.wishlist-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #e74c6f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ===== PRODUCT CARD HEART ICON ===== */
+.product-card-heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.2s, background 0.2s;
+  font-size: 16px;
+  color: #999;
+}
+
+.product-card-heart:hover {
+  transform: scale(1.15);
+  background: #fff;
+}
+
+.product-card-heart.wishlisted {
+  color: #e74c6f;
+}
+
+.product-card-heart.wishlisted i {
+  animation: heartPop 0.35s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* ===== MARKETPLACE TOOLBAR ===== */
+.mkt-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mkt-item-count {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.mkt-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mkt-sort-select {
+  padding: 8px 14px;
+  border: 1px solid #e0d6d6;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  outline: none;
+  font-weight: 500;
+}
+
+.mkt-sort-select:focus {
+  border-color: #e74c6f;
+}
+
+/* ===== LOAD MORE ===== */
+.mkt-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 16px;
+}
+
+.mkt-load-more-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.mkt-load-more-btn:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+/* ===== WISHLIST EMPTY STATE ===== */
+.wishlist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.wishlist-empty i {
+  font-size: 56px;
+  color: #e0d6d6;
+  margin-bottom: 20px;
+}
+
+.wishlist-empty h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.wishlist-empty p {
+  font-size: 15px;
+  color: #777;
+  margin-bottom: 24px;
+  max-width: 360px;
+}
+
+.wishlist-browse-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.wishlist-browse-btn:hover {
+  background: #333;
+}
+
+/* ===== HOME CURATED SECTIONS ===== */
+.home-curated-section {
+  padding: 30px 40px;
+}
+
+.curated-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.curated-header h2 {
+  margin-bottom: 0;
+}
+
+.curated-view-all {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e74c6f;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.curated-view-all:hover {
+  color: #c4395a;
+}
+
+.curated-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ===== TRENDING BRANDS ROW ===== */
+.trending-brands-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.trending-brands-row::-webkit-scrollbar {
+  height: 4px;
+}
+
+.trending-brands-row::-webkit-scrollbar-thumb {
+  background: #e0d6d6;
+  border-radius: 4px;
+}
+
+.brand-pill {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid #e0d6d6;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.brand-pill:hover {
+  background: #FEEBEB;
+  border-color: #e74c6f;
+  color: #e74c6f;
+}
+
+@media (max-width: 900px) {
+  .curated-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .curated-grid {
+    grid-template-columns: 1fr;
+  }
+  .mkt-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

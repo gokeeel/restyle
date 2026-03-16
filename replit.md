@@ -8,7 +8,7 @@ ReStyle is a modern online thrift marketplace where people can buy and sell pre-
 - **Language**: TypeScript
 - **Build Tool**: Vite 7
 - **Routing**: React Router DOM v7
-- **State**: React Context (CartContext)
+- **State**: React Context (CartContext, WishlistContext)
 - **Styling**: Plain CSS (App.css)
 
 ## Project Structure
@@ -17,12 +17,14 @@ src/
   data/
     listings.ts         # Data layer: Listing type, sample data, CRUD helpers (localStorage)
   components/
-    Header.tsx          # Top nav: logo, Home/Marketplace/Sell/Clear Out, search, cart, login
+    Header.tsx          # Top nav: logo, Home/Women/Men/Marketplace/Sell/Clear Out, search, wishlist, cart, login
   context/
     CartContext.tsx      # Cart state (add, remove, update qty)
+    WishlistContext.tsx  # Wishlist state (localStorage-backed, toggle, count)
   pages/
-    Home.tsx            # Landing page with hero slider, categories, marketplace CTA
-    Marketplace.tsx     # Browse page with filters (category, size, condition, price, color) + grid
+    Home.tsx            # Landing: hero slider, categories, New In, Trending Brands, Most Loved sections
+    Marketplace.tsx     # Browse with filters (gender, category, size, condition, price, color), sort, load more
+    Wishlist.tsx        # Saved wishlist items grid with empty state
     ProductDetail.tsx   # Product detail: image gallery, specs, seller info, Add to Cart / Buy Now
     Sell.tsx            # List an item form (saves to localStorage, redirects to marketplace)
     Dashboard.tsx       # Seller dashboard: listings, sold items, orders, earnings
@@ -48,12 +50,14 @@ src/
 - `/product/:id` — Product detail page (dynamic)
 - `/sell` — List an item (saves to localStorage)
 - `/dashboard` — Seller dashboard (auth required)
+- `/wishlist` — Saved wishlist items
 - `/clearout` — Clear Out Your Closet
 - `/cart` — Shopping cart
 - `/login` — Login / Create Account
 - `/profile` — User profile
 
 ## Data Flow
+- **Wishlist** stored in `localStorage` under key `restyle_wishlist` (array of listing IDs)
 - **Listings** stored in `localStorage` under key `restyle_listings`
 - Sample listings (`SAMPLE_LISTINGS`) are bundled in `src/data/listings.ts`
 - `getListings()` merges user listings + sample data

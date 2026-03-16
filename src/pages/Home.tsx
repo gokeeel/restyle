@@ -1,8 +1,20 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import Header from '../components/Header';
+import { getListings } from '../data/listings';
+import type { Listing } from '../data/listings';
+import { useWishlist } from '../context/WishlistContext';
+
+const conditionColor: Record<string, string> = {
+  'Brand New': '#16a34a',
+  'Like New': '#2563eb',
+  'Good': '#d97706',
+  'Fair': '#9ca3af',
+};
 
 const Home = () => {
+  const navigate = useNavigate();
+  const { toggleWishlist, isWishlisted } = useWishlist();
   const bannerImages = [
     "/banner1.jpg",
     "https://images.unsplash.com/photo-1490481651871-ab68de25d43d"
@@ -10,72 +22,108 @@ const Home = () => {
 
   const [currentBanner, setCurrentBanner] = useState(0);
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  const [listings, setListings] = useState<Listing[]>([]);
+
+  useEffect(() => {
+    setListings(getListings().filter(l => l.status === 'available'));
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentBanner((prev) => (prev + 1) % bannerImages.length);
-    }, 5000); // Change image every 5 seconds
-
+    }, 5000);
     return () => clearInterval(interval);
   }, []);
 
-  const goToSlide = (index: number) => {
-    setCurrentBanner(index);
-  };
+  const goToSlide = (index: number) => setCurrentBanner(index);
+  const nextSlide = () => setCurrentBanner((prev) => (prev + 1) % bannerImages.length);
+  const prevSlide = () => setCurrentBanner((prev) => (prev - 1 + bannerImages.length) % bannerImages.length);
 
-  const nextSlide = () => {
-    setCurrentBanner((prev) => (prev + 1) % bannerImages.length);
-  };
+  const sevenDaysAgo = Date.now() - 7 * 86400000;
+  const newInItems = listings
+    .filter(l => new Date(l.createdAt).getTime() > sevenDaysAgo)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 4);
 
-  const prevSlide = () => {
-    setCurrentBanner((prev) => (prev - 1 + bannerImages.length) % bannerImages.length);
-  };
+  const allBrands = [...new Set(listings.map(l => l.brand))];
+
+  const mostLovedItems = listings
+    .sort((a, b) => b.sellerRating - a.sellerRating)
+    .slice(0, 4);
+
+  const renderProductCard = (item: Listing) => (
+    <div className="product-card" key={item.id} onClick={() => navigate(`/product/${item.id}`)}>
+      <div className="product-card-img-wrap">
+        <img
+          src={item.images.Front || Object.values(item.images)[0]}
+          alt={item.title}
+          className="product-card-img"
+        />
+        <span className="product-card-condition"
+          style={{ background: conditionColor[item.condition] || '#888' }}>
+          {item.condition}
+        </span>
+        <button
+          className={`product-card-heart ${isWishlisted(item.id) ? 'wishlisted' : ''}`}
+          onClick={e => { e.stopPropagation(); toggleWishlist(item.id); }}
+          aria-label={isWishlisted(item.id) ? 'Remove from wishlist' : 'Add to wishlist'}
+        >
+          <i className={isWishlisted(item.id) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}></i>
+        </button>
+      </div>
+      <div className="product-card-info">
+        <p className="product-card-brand">{item.brand}</p>
+        <h3 className="product-card-title">{item.title}</h3>
+        <div className="product-card-meta">
+          <span>Size: {item.size}</span>
+        </div>
+        <div className="product-card-footer">
+          <span className="product-card-price">₹{item.price.toLocaleString()}</span>
+          <button className="product-card-btn"
+            onClick={e => { e.stopPropagation(); navigate(`/product/${item.id}`); }}>
+            View
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
       <Header />
 
-      {/* SECOND NAVIGATION */}
       <nav className="sub-nav">
-        <a href="#">Women</a>
-        <a href="#">Men</a>
-        <a href="#">Designer</a>
-        <a href="#">New In</a>
-        <a href="#">Premium</a>
-        <a href="#">Brand New</a>
-        <a href="#">Clearance</a>
+        <Link to="/marketplace?gender=women">Women</Link>
+        <Link to="/marketplace?gender=men">Men</Link>
+        <Link to="/marketplace">Designer</Link>
+        <Link to="/marketplace">New In</Link>
+        <Link to="/marketplace">Premium</Link>
+        <Link to="/marketplace">Brand New</Link>
+        <Link to="/marketplace">Clearance</Link>
       </nav>
 
-      {/* SEARCH SECTION */}
       <section className="search-bar">
         <h2>WOMEN</h2>
-
         <div className="search-box">
           <input type="text" placeholder="Search for quality pre-loved fashion" />
           <button aria-label="Search">
             <i className="fa-solid fa-magnifying-glass"></i>
           </button>
         </div>
-
-        <a href="#" className="shop-men">
+        <Link to="/marketplace?gender=men" className="shop-men">
           Shop Men <i className="fa-solid fa-arrow-right"></i>
-        </a>
+        </Link>
       </section>
 
-      {/* HERO */}
       <section className="hero">
         <img src={bannerImages[currentBanner]} className="hero-img" alt="ReStyle Banner" />
         <div className="hero-overlay"></div>
-        
-        {/* Navigation Arrows */}
         <div className="banner-arrow banner-arrow-left" onClick={prevSlide}>
           <i className="fa-solid fa-chevron-left"></i>
         </div>
         <div className="banner-arrow banner-arrow-right" onClick={nextSlide}>
           <i className="fa-solid fa-chevron-right"></i>
         </div>
-
-        {/* Dots Indicator */}
         <div className="banner-dots">
           {bannerImages.map((_, index) => (
             <span
@@ -85,7 +133,6 @@ const Home = () => {
             ></span>
           ))}
         </div>
-
         <div className="hero-content">
           <h1>WE LOVE PRE-LOVED</h1>
           <p>Shop quality second-hand fashion</p>
@@ -93,41 +140,33 @@ const Home = () => {
         </div>
       </section>
 
-      {/* IMAGE CATEGORIES */}
       <section className="section categories-section">
         <h2>WOMEN'S CATEGORIES</h2>
-
         <div className="category-grid">
           <div className="category-card">
             <img src="https://i.pinimg.com/1200x/a6/84/89/a684897fc592bd30f76626a4406d6aba.jpg" alt="Jackets & Coats" />
             <p>Jackets & Coats</p>
           </div>
-
           <div className="category-card">
             <img src="https://i.pinimg.com/1200x/25/2a/0d/252a0d87c71ed4b187dd7d3451447e51.jpg" alt="Dresses" />
             <p>Dresses</p>
           </div>
-
           <div className="category-card">
             <img src="https://i.pinimg.com/736x/9e/89/ad/9e89ad8075b8f24357adb71c7a901d09.jpg" alt="Jumpers" />
             <p>Sweatshirts</p>
           </div>
-
           <div className="category-card">
             <img src="https://i.pinimg.com/736x/8e/06/fe/8e06fedd9f92e83b0901812c03b1dd83.jpg" alt="Tops" />
             <p><Link to="/tops" style={{textDecoration:'none',color:'inherit'}}>Tops</Link></p>
           </div>
-
           <div className="category-card">
             <img src="https://i.pinimg.com/736x/1b/7f/6c/1b7f6ce41319b52ccebe58d95f103a21.jpg" alt="Trousers" />
             <p>Trousers</p>
           </div>
-
           <div className="category-card">
             <img src="https://i.pinimg.com/1200x/23/d2/17/23d217e3397d6dba6e1e441dfda973a0.jpg" alt="Jeans" />
             <p>Jeans</p>
           </div>
-
           <div className="category-card">
             <img src="https://i.pinimg.com/736x/b5/61/80/b561809a3150c1952f57730d8774d622.jpg" alt="Skirts" />
             <p>Skirts</p>
@@ -135,7 +174,45 @@ const Home = () => {
         </div>
       </section>
 
-      {/* MARKETPLACE CTA */}
+      {newInItems.length > 0 && (
+        <section className="section home-curated-section">
+          <div className="curated-header">
+            <h2>NEW IN</h2>
+            <Link to="/marketplace" className="curated-view-all">View All →</Link>
+          </div>
+          <div className="curated-grid">
+            {newInItems.map(renderProductCard)}
+          </div>
+        </section>
+      )}
+
+      <section className="section home-curated-section">
+        <h2>TRENDING BRANDS</h2>
+        <div className="trending-brands-row">
+          {allBrands.map(brand => (
+            <Link
+              key={brand}
+              to={`/marketplace?q=${encodeURIComponent(brand)}`}
+              className="brand-pill"
+            >
+              {brand}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {mostLovedItems.length > 0 && (
+        <section className="section home-curated-section">
+          <div className="curated-header">
+            <h2>MOST LOVED</h2>
+            <Link to="/marketplace" className="curated-view-all">View All →</Link>
+          </div>
+          <div className="curated-grid">
+            {mostLovedItems.map(renderProductCard)}
+          </div>
+        </section>
+      )}
+
       <div className="home-marketplace-cta">
         <div>
           <h2>Browse the Marketplace</h2>
@@ -144,11 +221,8 @@ const Home = () => {
         <Link to="/marketplace" className="home-cta-btn">Shop Now →</Link>
       </div>
 
-      {/* CLOSET SECTION WITH GLASS CARDS */}
       <section className="closet-section">
         <div className="closet-with-glass-container">
-
-          {/* Left Glass Cards */}
           <div className="glass-cards-column glass-cards-left">
             <div className={`glass-card ${hoveredCard === 'add-clothes' ? 'glass-card-visible' : 'glass-card-hidden'}`}>
               <h3>Snap it. Upload it. Own it.</h3>
@@ -161,59 +235,41 @@ const Home = () => {
               <blockquote className="glass-card-quote">"Your personal AI fashion assistant."</blockquote>
             </div>
           </div>
-
-          {/* Center Closet Cards */}
           <div className="closet-wrapper">
             <div className="closet-card">
               <h4>CLOSET</h4>
-              <Link
-                to="/wardrobe"
-                className="closet-action add-clothes"
+              <Link to="/wardrobe" className="closet-action add-clothes"
                 onMouseEnter={() => setHoveredCard('add-clothes')}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
+                onMouseLeave={() => setHoveredCard(null)}>
                 <i className="fa-solid fa-shirt"></i>
                 Add Clothes
               </Link>
             </div>
-
             <div className="closet-card">
               <h4>OUTFIT</h4>
-              <Link
-                to="/ai-stylist"
-                className="closet-action action-normal"
+              <Link to="/ai-stylist" className="closet-action action-normal"
                 onMouseEnter={() => setHoveredCard('create-idea')}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
+                onMouseLeave={() => setHoveredCard(null)}>
                 <i className="fa-solid fa-wand-magic-sparkles"></i>
                 Create Idea
               </Link>
-              <Link
-                to="/wardrobe"
-                className="closet-action action-normal"
+              <Link to="/wardrobe" className="closet-action action-normal"
                 onMouseEnter={() => setHoveredCard('schedule-ootd')}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
+                onMouseLeave={() => setHoveredCard(null)}>
                 <i className="fa-solid fa-calendar-days"></i>
                 Schedule OOTD
               </Link>
             </div>
-
             <div className="closet-card">
               <h4>PRELOVED</h4>
-              <Link
-                to="/clearout"
-                className="closet-action action-normal"
+              <Link to="/clearout" className="closet-action action-normal"
                 onMouseEnter={() => setHoveredCard('sell-item')}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
+                onMouseLeave={() => setHoveredCard(null)}>
                 <i className="fa-solid fa-bag-shopping"></i>
                 Sell an Item
               </Link>
             </div>
           </div>
-
-          {/* Right Glass Cards */}
           <div className="glass-cards-column glass-cards-right">
             <div className={`glass-card ${hoveredCard === 'schedule-ootd' ? 'glass-card-visible' : 'glass-card-hidden'}`}>
               <h3>Plan Your Slay</h3>
@@ -226,11 +282,9 @@ const Home = () => {
               <blockquote className="glass-card-quote">"Declutter your closet. Upgrade your wallet."</blockquote>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* BRANDS */}
       <section className="section">
         <h2>Trending Brands</h2>
         <div className="brands">
@@ -243,10 +297,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* SMART FEATURES SECTION */}
       <section className="section restyle-features">
         <h2>SMART FEATURES YOU CAN'T RESIST</h2>
-
         <div className="features-grid">
           <div className="feature-card">
             <img src="https://i.pinimg.com/736x/f3/e5/a2/f3e5a281a4bd81001baabf053f3545b6.jpg" alt="Virtual Fitting Room" />
@@ -254,14 +306,12 @@ const Home = () => {
             <p>Try outfits virtually before buying. Find your perfect fit instantly.</p>
             <Link to="/virtual-tryon" className="feature-btn">Try Now</Link>
           </div>
-
           <div className="feature-card">
             <img src="https://i.pinimg.com/1200x/b5/25/75/b52575dab0670fb1ed07dbd8fd50f01c.jpg" alt="Wardrobe Manager" />
             <h3>Wardrobe Manager</h3>
             <p>Your wardrobe, reimagined. Plan outfits and track your style.</p>
             <Link to="/wardrobe" className="feature-btn">Try Now</Link>
           </div>
-
           <div className="feature-card">
             <img src="https://i.pinimg.com/736x/ba/92/c3/ba92c3aaab14d0d9d91d32467e96e8ae.jpg" alt="AI Stylist" />
             <h3>AI Stylist</h3>
@@ -271,14 +321,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* CTA SELL */}
       <section className="cta">
         <h2>Got too many clothes?</h2>
         <p>Clear space and earn money by selling your items</p>
-        <a href="#">START CLEAROUT</a>
+        <Link to="/clearout">START CLEAROUT</Link>
       </section>
 
-      {/* FEATURES */}
       <section className="section">
         <h2>WHY CHOOSE ReStyle?</h2>
         <div className="features">
@@ -302,42 +350,36 @@ const Home = () => {
           <i className="fa-solid fa-rotate-left"></i>
           <span>Easy 30 day returns</span>
         </div>
-
         <div className="divider"></div>
-
         <div className="service-item">
           <i className="fa-solid fa-truck"></i>
           <span>Express delivery available</span>
         </div>
-
         <div className="divider"></div>
-
         <div className="service-item">
           <i className="fa-solid fa-shield-halved"></i>
           <span>Every item is quality checked</span>
         </div>
       </div>
 
-      {/* TESTIMONIAL */}
       <section className="testimonial">
         <h2>What Our Customers Say</h2>
         <p>"Amazing quality and super easy shopping experience!"</p>
       </section>
 
-      {/* FOOTER */}
       <footer>
         <div className="footer-grid">
           <div>
             <h4>Shop</h4>
-            <a href="#">Women</a>
-            <a href="#">Men</a>
-            <a href="#">Clearance</a>
+            <Link to="/marketplace?gender=women">Women</Link>
+            <Link to="/marketplace?gender=men">Men</Link>
+            <Link to="/marketplace">Clearance</Link>
           </div>
           <div>
             <h4>Clearout</h4>
-            <a href="#">Sell Items</a>
-            <a href="#">Brand Checker</a>
-            <a href="#">Return Bag</a>
+            <Link to="/sell">Sell Items</Link>
+            <Link to="/marketplace">Brand Checker</Link>
+            <Link to="/clearout">Return Bag</Link>
           </div>
           <div>
             <h4>Support</h4>

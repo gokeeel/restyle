@@ -1,6 +1,7 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 
 const Header = () => {
   const [currentUser, setCurrentUser] = useState<any>(null);
@@ -9,6 +10,7 @@ const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -30,6 +32,9 @@ const Header = () => {
   };
 
   const isActive = (path: string) => location.pathname === path;
+  const isGenderActive = (gender: string) => {
+    return location.pathname === '/marketplace' && new URLSearchParams(location.search).get('gender') === gender;
+  };
 
   return (
     <header className="header">
@@ -41,7 +46,9 @@ const Header = () => {
 
         <nav className="header-nav">
           <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>Home</Link>
-          <Link to="/marketplace" className={`nav-link ${isActive('/marketplace') ? 'active' : ''}`}>Marketplace</Link>
+          <Link to="/marketplace?gender=women" className={`nav-link ${isGenderActive('women') ? 'active' : ''}`}>Women</Link>
+          <Link to="/marketplace?gender=men" className={`nav-link ${isGenderActive('men') ? 'active' : ''}`}>Men</Link>
+          <Link to="/marketplace" className={`nav-link ${isActive('/marketplace') && !new URLSearchParams(location.search).get('gender') ? 'active' : ''}`}>Marketplace</Link>
           <Link to="/sell" className={`nav-link nav-sell ${isActive('/sell') ? 'active' : ''}`}>Sell</Link>
           <Link to="/clearout" className={`nav-link ${isActive('/clearout') ? 'active' : ''}`}>Clear Out</Link>
         </nav>
@@ -67,6 +74,11 @@ const Header = () => {
               <i className="fa-solid fa-magnifying-glass"></i>
             </button>
           )}
+
+          <Link to="/wishlist" className="header-icon-btn wishlist-btn" aria-label="Wishlist">
+            <i className="fa-regular fa-heart"></i>
+            {wishlistCount > 0 && <span className="wishlist-badge">{wishlistCount}</span>}
+          </Link>
 
           <Link to="/cart" className="header-icon-btn cart-btn" aria-label="Cart">
             <i className="fa-solid fa-bag-shopping"></i>
