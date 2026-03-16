@@ -19,13 +19,13 @@ const genderLabel: Record<string, string> = {
 };
 
 const CATEGORIES = [
-  { label: 'Jackets & Coats', value: 'Jackets', img: 'https://images.unsplash.com/photo-1548883354-94bcfe321cbb?w=400&q=80' },
+  { label: 'Jackets & Coats', value: 'Jackets', img: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&q=80' },
   { label: 'Dresses', value: 'Dresses', img: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=400&q=80' },
-  { label: 'Sweatshirts', value: 'Tops', img: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=400&q=80' },
-  { label: 'Tops', value: 'Tops', img: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=80' },
-  { label: 'Trousers', value: 'Pants', img: 'https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=400&q=80' },
-  { label: 'Jeans', value: 'Pants', img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80' },
-  { label: 'Skirts', value: 'Skirts', img: 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=400&q=80' },
+  { label: 'Sweatshirts', value: 'Tops', img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&q=80' },
+  { label: 'Tops', value: 'Tops', img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80' },
+  { label: 'Trousers', value: 'Pants', img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80' },
+  { label: 'Jeans', value: 'Pants', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80' },
+  { label: 'Skirts', value: 'Skirts', img: 'https://images.unsplash.com/photo-1583496661160-fb5218afa45f?w=400&q=80' },
 ];
 
 const Home = () => {
@@ -112,12 +112,6 @@ const Home = () => {
   return (
     <>
       <Header />
-
-      {/* SECOND NAVIGATION — Women & Men only */}
-      <nav className="sub-nav">
-        <Link to="/marketplace?gender=women">Women</Link>
-        <Link to="/marketplace?gender=men">Men</Link>
-      </nav>
 
       {/* SEARCH SECTION */}
       <section className="search-bar">

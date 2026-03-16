@@ -333,9 +333,9 @@ export const SAMPLE_LISTINGS: Listing[] = [
     price: 1100,
     description: 'Gorgeous flared midi skirt with a floral pattern. Elegant and feminine.',
     images: {
-      Front: 'https://images.unsplash.com/photo-1570976447640-ac859083963f?w=600&q=80',
-      Back: 'https://images.unsplash.com/photo-1569839333583-7375336cde6b?w=600&q=80',
-      Side: 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=600&q=80',
+      Front: 'https://images.unsplash.com/photo-1583496661160-fb5218afa45f?w=600&q=80',
+      Back: 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=600&q=80',
+      Side: 'https://images.unsplash.com/photo-1569839333583-7375336cde6b?w=600&q=80',
       Label: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
     },
     sellerName: 'Aisha R.',
