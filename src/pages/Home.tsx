@@ -25,7 +25,7 @@ const CATEGORIES = [
   { label: 'Tops', value: 'Tops', img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80' },
   { label: 'Trousers', value: 'Pants', img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80' },
   { label: 'Jeans', value: 'Pants', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80' },
-  { label: 'Skirts', value: 'Skirts', img: 'https://images.unsplash.com/photo-1583496661160-fb5218afa45f?w=400&q=80' },
+  { label: 'Skirts', value: 'Skirts', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80' },
 ];
 
 const Home = () => {
