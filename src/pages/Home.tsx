@@ -47,7 +47,7 @@ const Home = () => {
 
   const allBrands = [...new Set(listings.map(l => l.brand))];
 
-  const mostLovedItems = listings
+  const mostLovedItems = [...listings]
     .sort((a, b) => b.sellerRating - a.sellerRating)
     .slice(0, 4);
 

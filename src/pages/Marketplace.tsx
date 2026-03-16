@@ -45,6 +45,10 @@ const Marketplace = () => {
     if (g) setGender(g === 'women' ? 'Women' : g === 'men' ? 'Men' : 'All');
   }, [searchParams]);
 
+  useEffect(() => {
+    setVisibleCount(ITEMS_PER_PAGE);
+  }, [category, size, condition, color, gender, priceMax, searchQ, sortBy]);
+
   const filtered = listings
     .filter(l => {
       if (l.status === 'sold') return false;
@@ -101,7 +105,7 @@ const Marketplace = () => {
               <select
                 className="mkt-sort-select"
                 value={sortBy}
-                onChange={e => { setSortBy(e.target.value as SortOption); setVisibleCount(ITEMS_PER_PAGE); }}
+                onChange={e => setSortBy(e.target.value as SortOption)}
               >
                 <option value="newest">Newest</option>
                 <option value="price-asc">Price ↑</option>
