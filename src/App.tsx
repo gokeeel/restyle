@@ -1,0 +1,40 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { CartProvider } from './context/CartContext';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Profile from './pages/Profile';
+import EditProfile from './pages/EditProfile';
+import Clearout from './pages/Clearout';
+import Tops from './pages/Tops';
+import Product from './pages/Product';
+import VirtualTryOn from './pages/VirtualTryOn';
+import Wardrobe from './pages/Wardrobe';
+import AIStylist from './pages/AIStylist';
+import AIStylistChat from './pages/AIStylistChat';
+import Cart from './pages/Cart';
+import './App.css';
+
+function App() {
+  return (
+    <CartProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/edit-profile" element={<EditProfile />} />
+          <Route path="/clearout" element={<Clearout />} />
+          <Route path="/tops" element={<Tops />} />
+          <Route path="/product" element={<Product />} />
+          <Route path="/virtual-tryon" element={<VirtualTryOn />} />
+          <Route path="/wardrobe" element={<Wardrobe />} />
+          <Route path="/ai-stylist" element={<AIStylist />} />
+          <Route path="/ai-stylist-chat" element={<AIStylistChat />} />
+          <Route path="/cart" element={<Cart />} />
+        </Routes>
+      </Router>
+    </CartProvider>
+  );
+}
+
+export default App;
