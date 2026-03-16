@@ -23,7 +23,7 @@ const Header = () => {
     <header className="top-header">
       <div className="left-menu">
         <span><i className="fa-solid fa-bars"></i> Browse</span>
-        <Link to="/">Shop</Link>
+        <Link to="/sell">Sell</Link>
         <Link to="/clearout">Clearout</Link>
       </div>
 

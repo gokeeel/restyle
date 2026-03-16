@@ -11,6 +11,7 @@ import VirtualTryOn from './pages/VirtualTryOn';
 import Wardrobe from './pages/Wardrobe';
 import AIStylist from './pages/AIStylist';
 import AIStylistChat from './pages/AIStylistChat';
+import Sell from './pages/Sell';
 import Cart from './pages/Cart';
 import './App.css';
 
@@ -31,6 +32,7 @@ function App() {
           <Route path="/ai-stylist" element={<AIStylist />} />
           <Route path="/ai-stylist-chat" element={<AIStylistChat />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/sell" element={<Sell />} />
         </Routes>
       </Router>
     </CartProvider>
