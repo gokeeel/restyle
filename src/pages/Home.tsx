@@ -211,6 +211,56 @@ const Home = () => {
         </section>
       )}
 
+      {/* TESTIMONIALS CAROUSEL */}
+      <section className="section testimonials-section">
+        <h2>WHAT OUR THRIFTERS SAY</h2>
+        <div className="testimonials-carousel">
+          {[
+            { quote: "Found a stunning Zara blazer for ₹800 — looks brand new! My go-to for affordable luxury.", name: "Priya S.", rating: 5 },
+            { quote: "Sold 15 items in my first month. The process is so smooth, I cleared out half my closet!", name: "Ananya M.", rating: 5 },
+            { quote: "Quality is always spot-on. Every piece I've bought has been exactly as described.", name: "Riya K.", rating: 4 },
+            { quote: "Love that I'm helping the planet while looking fabulous. ReStyle changed how I shop forever.", name: "Meera D.", rating: 5 },
+            { quote: "The packaging is beautiful and delivery is fast. Better experience than most new-fashion stores!", name: "Kavya R.", rating: 5 },
+          ].map((t, i) => (
+            <div className="testimonial-card" key={i}>
+              <div className="testimonial-stars">
+                {Array.from({ length: 5 }, (_, si) => (
+                  <span key={si} style={{ color: si < t.rating ? '#f59e0b' : '#d1d5db' }}>★</span>
+                ))}
+              </div>
+              <p className="testimonial-quote">"{t.quote}"</p>
+              <span className="testimonial-name">— {t.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* IMPACT STATS */}
+      <section className="impact-stats-banner">
+        <div className="impact-stat">
+          <span className="impact-number">300K+</span>
+          <span className="impact-label">Clearouts</span>
+        </div>
+        <div className="impact-stat">
+          <span className="impact-number">3M+</span>
+          <span className="impact-label">Items Recirculated</span>
+        </div>
+        <div className="impact-stat">
+          <span className="impact-number">₹2Cr+</span>
+          <span className="impact-label">Earned by Sellers</span>
+        </div>
+      </section>
+
+      {/* AS SEEN IN */}
+      <section className="section as-seen-in-section">
+        <h2>AS SEEN IN</h2>
+        <div className="press-logos-row">
+          {['Vogue India', 'Elle', 'Grazia', 'Forbes India', 'Femina'].map(name => (
+            <div className="press-logo-tile" key={name}>{name}</div>
+          ))}
+        </div>
+      </section>
+
       {/* MARKETPLACE CTA */}
       <div className="home-marketplace-cta">
         <div>
