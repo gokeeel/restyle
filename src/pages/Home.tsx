@@ -377,15 +377,6 @@ const Home = () => {
         </div>
       </div>
 
-      {/* TESTIMONIAL */}
-      <section className="testimonial">
-        <div className="testimonial-inner">
-          <i className="fa-solid fa-quote-left testimonial-quote-icon"></i>
-          <p>"Amazing quality and super easy shopping experience. Found my favourite jacket for half the price!"</p>
-          <span className="testimonial-author">— Priya, Mumbai</span>
-        </div>
-      </section>
-
       {/* FOOTER */}
       <footer className="site-footer">
         <div className="footer-inner">
