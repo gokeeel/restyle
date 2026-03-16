@@ -2488,20 +2488,20 @@ body {
 }
 
 .nav-sell {
-  background: #111;
-  color: #fff !important;
-  border-radius: 8px;
-  padding: 7px 18px;
+  background: none;
+  color: #111 !important;
+  border-radius: 0;
+  padding: 0;
 }
 
 .nav-sell:hover {
-  background: #333 !important;
-  color: #fff !important;
+  background: none !important;
+  color: #c0392b !important;
 }
 
 .nav-sell.active {
-  background: #111;
-  color: #fff !important;
+  background: none;
+  color: #111 !important;
 }
 
 .header-actions {
