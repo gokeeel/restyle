@@ -89,7 +89,7 @@ const Home = () => {
         <div className="hero-content">
           <h1>WE LOVE PRE-LOVED</h1>
           <p>Shop quality second-hand fashion</p>
-          <a href="#" className="btn">SHOP NOW</a>
+          <Link to="/marketplace" className="btn">SHOP NOW</Link>
         </div>
       </section>
 
@@ -134,6 +134,15 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* MARKETPLACE CTA */}
+      <div className="home-marketplace-cta">
+        <div>
+          <h2>Browse the Marketplace</h2>
+          <p>Discover hundreds of pre-loved pieces from real sellers — filter by size, brand & condition.</p>
+        </div>
+        <Link to="/marketplace" className="home-cta-btn">Shop Now →</Link>
+      </div>
 
       {/* CLOSET SECTION WITH GLASS CARDS */}
       <section className="closet-section">

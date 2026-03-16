@@ -1,33 +1,77 @@
-# Restyle App
+# ReStyle — Online Thrift Marketplace
 
 ## Overview
-A React 19 + TypeScript + Vite e-commerce/fashion web application featuring AI styling, virtual try-on, shopping cart, and product browsing functionality.
+ReStyle is a modern online thrift marketplace where people can buy and sell pre-loved clothes. It features a clean, minimal design with light pink (#FEEBEB), white background, and black text.
 
 ## Tech Stack
 - **Framework**: React 19
 - **Language**: TypeScript
-- **Build Tool**: Vite
+- **Build Tool**: Vite 7
 - **Routing**: React Router DOM v7
-- **Styling**: CSS (component-specific and global styles)
+- **State**: React Context (CartContext)
+- **Styling**: Plain CSS (App.css)
 
 ## Project Structure
-- `src/pages/` - Page-level components (Home, Product, Login, VirtualTryOn, etc.)
-- `src/components/` - Reusable UI components (Header, etc.)
-- `src/context/` - React Context providers (CartContext)
-- `src/styles/` - CSS stylesheets
-- `src/assets/` - Static assets
-- `public/` - Public static files
+```
+src/
+  data/
+    listings.ts         # Data layer: Listing type, sample data, CRUD helpers (localStorage)
+  components/
+    Header.tsx          # Top nav: logo, Home/Marketplace/Sell/Clear Out, search, cart, login
+  context/
+    CartContext.tsx      # Cart state (add, remove, update qty)
+  pages/
+    Home.tsx            # Landing page with hero slider, categories, marketplace CTA
+    Marketplace.tsx     # Browse page with filters (category, size, condition, price, color) + grid
+    ProductDetail.tsx   # Product detail: image gallery, specs, seller info, Add to Cart / Buy Now
+    Sell.tsx            # List an item form (saves to localStorage, redirects to marketplace)
+    Dashboard.tsx       # Seller dashboard: listings, sold items, orders, earnings
+    Clearout.tsx        # Clear Out Your Closet page with 4-step process
+    Cart.tsx            # Shopping cart with quantities and checkout summary
+    Login.tsx           # Login / Create Account (localStorage auth)
+    Profile.tsx         # User profile card with Dashboard link
+    EditProfile.tsx     # Edit profile form
+    Tops.tsx            # Tops category page
+    VirtualTryOn.tsx    # Virtual try-on feature
+    Wardrobe.tsx        # Digital wardrobe
+    AIStylist.tsx       # AI stylist feature
+    AIStylistChat.tsx   # AI stylist chat
+  styles/
+    Cart.css, Profile.css, EditProfile.css
+  App.tsx               # Route definitions
+  App.css               # Global styles + all component styles
+```
+
+## Key Routes
+- `/` — Home
+- `/marketplace` — Browse all listings (with filter sidebar)
+- `/product/:id` — Product detail page (dynamic)
+- `/sell` — List an item (saves to localStorage)
+- `/dashboard` — Seller dashboard (auth required)
+- `/clearout` — Clear Out Your Closet
+- `/cart` — Shopping cart
+- `/login` — Login / Create Account
+- `/profile` — User profile
+
+## Data Flow
+- **Listings** stored in `localStorage` under key `restyle_listings`
+- Sample listings (`SAMPLE_LISTINGS`) are bundled in `src/data/listings.ts`
+- `getListings()` merges user listings + sample data
+- Sell form saves via `saveListing()` → redirects to marketplace
+- Dashboard reads only user listings via `getUserListings()`
+
+## Design System
+- **Pink accent**: `#FEEBEB` / `#fdd5d5`
+- **Background**: `#fff`
+- **Text**: `#111`
+- **Cards**: soft shadow, 14px border-radius, `1px solid #f0e4e4`
+- **Buttons**: black/white primary, pink secondary
+- **Header**: sticky, white, 72px height, `0.0.0.0:5000`
 
 ## Development
-- **Run**: `npm run dev` (serves on port 5000)
-- **Build**: `npm run build`
-- **Preview**: `npm run preview`
-- **Lint**: `npm run lint`
+- **Run**: `npm run dev` (port 5000, all hosts)
+- **Build**: `npm run build` (TypeScript check + Vite build)
 
 ## Deployment
-- **Type**: Static site
+- **Type**: Static site → `dist/` folder
 - **Build command**: `npm run build`
-- **Output directory**: `dist`
-
-## Configuration
-- Vite dev server runs on `0.0.0.0:5000` with `allowedHosts: true` for Replit proxy compatibility

@@ -1,49 +1,86 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 
 const Header = () => {
   const [currentUser, setCurrentUser] = useState<any>(null);
+  const [search, setSearch] = useState('');
+  const [showSearch, setShowSearch] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { cartCount } = useCart();
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const user = localStorage.getItem('restyleCurrentUser');
     if (user) setCurrentUser(JSON.parse(user));
-  }, []);
+  }, [location]);
 
-  const handleLoginClick = (e: React.MouseEvent) => {
-    if (currentUser) {
-      e.preventDefault();
-      navigate('/profile');
+  useEffect(() => {
+    if (showSearch && searchRef.current) searchRef.current.focus();
+  }, [showSearch]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (search.trim()) {
+      navigate(`/marketplace?q=${encodeURIComponent(search.trim())}`);
+      setSearch('');
+      setShowSearch(false);
     }
   };
 
+  const isActive = (path: string) => location.pathname === path;
+
   return (
-    <header className="top-header">
-      <div className="left-menu">
-        <span><i className="fa-solid fa-bars"></i> Browse</span>
-        <Link to="/sell">Sell</Link>
-        <Link to="/clearout">Clearout</Link>
-      </div>
+    <header className="header">
+      <div className="header-inner">
+        <Link to="/" className="header-logo-link">
+          <img src="/logo.jpg" alt="ReStyle" className="logo-img" />
+          <span className="logo-text">ReStyle</span>
+        </Link>
 
-      <div className="logo-center">
-        <Link to="/">
-          <img src="/logo.jpg" alt="ReStyle Logo" className="header-logo" />
-          ReStyle
-        </Link>
-      </div>
+        <nav className="header-nav">
+          <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>Home</Link>
+          <Link to="/marketplace" className={`nav-link ${isActive('/marketplace') ? 'active' : ''}`}>Marketplace</Link>
+          <Link to="/sell" className={`nav-link nav-sell ${isActive('/sell') ? 'active' : ''}`}>Sell</Link>
+          <Link to="/clearout" className={`nav-link ${isActive('/clearout') ? 'active' : ''}`}>Clear Out</Link>
+        </nav>
 
-      <div className="right-menu">
-        <Link to="/login" onClick={handleLoginClick}>
-          <i className="fa-regular fa-user"></i> {currentUser ? '' : 'Login'}
-        </Link>
-        <Link to="#"><i className="fa-regular fa-heart"></i> Wishlist</Link>
-        <Link to="#"><i className="fa-solid fa-tag"></i> Offers</Link>
-        <Link to="/cart" className="cart-link">
-          <i className="fa-solid fa-bag-shopping"></i> Bag
-          {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-        </Link>
+        <div className="header-actions">
+          {showSearch ? (
+            <form onSubmit={handleSearch} className="header-search-form">
+              <input
+                ref={searchRef}
+                type="text"
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                placeholder="Search items..."
+                className="header-search-input"
+                onBlur={() => { if (!search) setShowSearch(false); }}
+              />
+              <button type="submit" className="header-icon-btn">
+                <i className="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </form>
+          ) : (
+            <button className="header-icon-btn" onClick={() => setShowSearch(true)} aria-label="Search">
+              <i className="fa-solid fa-magnifying-glass"></i>
+            </button>
+          )}
+
+          <Link to="/cart" className="header-icon-btn cart-btn" aria-label="Cart">
+            <i className="fa-solid fa-bag-shopping"></i>
+            {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+          </Link>
+
+          {currentUser ? (
+            <Link to="/profile" className="header-icon-btn user-btn" aria-label="Profile">
+              <i className="fa-regular fa-user"></i>
+            </Link>
+          ) : (
+            <Link to="/login" className="header-login-btn">Login</Link>
+          )}
+        </div>
       </div>
     </header>
   );

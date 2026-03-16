@@ -81,6 +81,10 @@ const Profile = () => {
               </button>
               {showMenu && (
                 <div className="dropdown-menu">
+                  <button className="menu-item" onClick={() => { navigate('/dashboard'); setShowMenu(false); }}>
+                    <i className="fa-solid fa-chart-line"></i>
+                    Seller Dashboard
+                  </button>
                   <button className="menu-item" onClick={handleLogout}>
                     <i className="fa-solid fa-right-from-bracket"></i>
                     Logout

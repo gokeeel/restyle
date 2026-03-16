@@ -1,0 +1,335 @@
+I am building a website called ReStyle, which is an online thrift marketplace where people can buy and sell pre-loved clothes.
+
+The marketplace should focus only on two main actions:
+
+Buying thrifted clothes
+
+Selling thrifted clothes
+
+The design should look like a modern fashion marketplace that is simple, clean, and easy to browse.
+
+The user experience should feel similar to a shopping app where buyers can browse items and sellers can list their clothes for sale.
+
+Use a minimal, modern design with a clean layout.
+
+Color theme:
+
+Light pink accents (#FEEBEB)
+
+White background
+
+Black text
+
+Soft gray cards
+
+The platform should feel like a modern thrift fashion marketplace.
+
+Main Marketplace Structure
+
+The marketplace will have three main sections:
+
+Browse Marketplace (for buyers)
+
+Sell an Item (for individual sellers)
+
+Clear Out Clothes (for bulk clothes)
+
+All items that sellers upload will appear in the main marketplace page.
+
+Navigation Bar
+
+The top navigation bar should include:
+
+ReStyle logo
+
+Menu items:
+
+Home
+Marketplace
+Sell
+
+On the right side:
+
+Search bar
+Cart icon
+User profile icon
+
+The navigation bar should remain visible when scrolling.
+
+Marketplace Page (Main Page)
+
+The Marketplace page is the central page where buyers browse all thrifted clothes available for sale.
+
+Layout structure:
+
+Left side:
+Filters panel
+
+Center:
+Product grid showing clothing items
+
+Filters Panel
+
+The filters should help buyers quickly find items.
+
+Filters should include:
+
+Category
+
+Tops
+
+Dresses
+
+Jackets
+
+Pants
+
+Skirts
+
+Accessories
+
+Size
+
+XS
+
+S
+
+M
+
+L
+
+XL
+
+Condition
+
+Brand New
+
+Like New
+
+Good
+
+Fair
+
+Price range slider
+
+Brand filter
+
+Color filter
+
+Product Grid
+
+The center section should display clothing items in a grid layout.
+
+Each product should appear as a product card.
+
+Each product card should include:
+
+Product image
+Item title
+Brand name
+Size
+Condition
+Price
+
+Example card layout:
+
+Image of clothing item
+
+Zara Denim Jacket
+Size: M
+Condition: Like New
+Price: ₹1000
+
+The cards should have a hover effect.
+
+When a user clicks on a product card, it should open the Product Detail Page.
+
+Product Detail Page
+
+When a buyer clicks a product, they should see detailed information about the clothing item.
+
+The page layout should include:
+
+Left side:
+Image gallery showing multiple images of the clothing item.
+
+Images should include:
+
+Front view
+Back view
+Side view
+Label or brand tag
+
+Right side:
+Product details.
+
+Information displayed:
+
+Item title
+Brand
+Category
+Size
+Condition
+Price
+Description
+
+Seller information:
+
+Seller name
+Seller rating
+Seller location
+
+Buttons:
+
+Add to Cart
+Buy Now
+
+Buyer Purchase Flow
+
+The buying process should follow this flow:
+
+Buyer browses items in the marketplace
+
+Buyer clicks a product
+
+Buyer views product details
+
+Buyer adds item to cart
+
+Buyer proceeds to checkout
+
+Buyer completes payment
+
+After payment is completed:
+
+The order is recorded and the seller is notified that their item has been purchased.
+
+Seller Notification
+
+When a buyer purchases an item:
+
+The seller should receive a notification in their dashboard that:
+
+"Your item has been sold."
+
+The seller should then prepare the item for delivery to the buyer.
+
+Seller Flow (Selling a Single Item)
+
+There should be a Sell button in the header.
+
+When a seller clicks Sell, they should be taken to the Add Item page.
+
+Add Item Page
+
+This page allows sellers to upload clothing items for sale.
+
+The form should include the following fields:
+
+Upload images of the clothing item
+
+Images required:
+
+Front view
+Back view
+Side view
+Label photo
+
+Item details:
+
+Item title
+Category
+Brand
+Size
+Condition
+Price
+Description
+
+Seller information:
+
+Seller name
+Email address
+Phone number
+
+Once the seller submits the form, the item should be listed in the marketplace so buyers can see it.
+
+Seller Dashboard
+
+Sellers should have a dashboard where they can manage their listings.
+
+The dashboard should show:
+
+My Listings
+Items Sold
+Orders Received
+Earnings
+
+Each listing should show:
+
+Item image
+Price
+Status (Available or Sold)
+
+Sellers should be able to:
+
+Edit item details
+Delete listings
+
+Bulk Clothes Clear-Out Option
+
+There should also be an option for users who want to give away multiple clothes at once.
+
+In the header or marketplace page, include a section called:
+
+Clear Out Your Closet
+
+When a user clicks this section, they should see a page explaining the process.
+
+Clear-Out Process Page
+
+The page should explain the steps clearly:
+
+Step 1
+Order a ReStyle clean-out bag.
+
+Step 2
+Fill the bag with clothes you want to give away.
+
+Step 3
+The bag will be collected.
+
+Step 4
+The clothes will be sorted and selected items will be listed on the marketplace.
+
+Include a button:
+
+Order Clean-Out Bag
+
+The user should then enter:
+
+Name
+Address
+Phone number
+
+Marketplace Display
+
+All clothing items that come from sellers or from the clean-out process should appear in the same marketplace grid.
+
+Each item should have its own product page with full details.
+
+UI Style
+
+The UI should look like a modern thrift fashion platform.
+
+Design guidelines:
+
+Clean layout
+Rounded product cards
+Soft shadows
+Minimal design
+Easy navigation
+
+The platform should make it easy for:
+
+Buyers to discover clothes
+Sellers to list clothes quickly
