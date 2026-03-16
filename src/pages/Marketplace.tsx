@@ -230,6 +230,7 @@ const Marketplace = () => {
                           style={{ background: conditionColor[item.condition] || '#888' }}>
                           {item.condition}
                         </span>
+                        <span className="quality-checked-badge">✓ Quality Checked</span>
                         {item.gender && (
                           <span className={`product-card-gender-tag gender-${item.gender}`}>
                             {genderLabel[item.gender]}

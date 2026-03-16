@@ -158,6 +158,17 @@ const ProductDetail = () => {
               </button>
             </div>
 
+            <div className="pd-trust-badges">
+              <div className="pd-trust-badge">
+                <i className="fa-solid fa-rotate-left"></i>
+                <span>30-Day Returns</span>
+              </div>
+              <div className="pd-trust-badge">
+                <i className="fa-solid fa-shield-halved"></i>
+                <span>Satisfaction Guaranteed</span>
+              </div>
+            </div>
+
             <p className="pd-shipping-note">
               <i className="fa-solid fa-truck"></i> Free shipping on orders over ₹1,500
             </p>

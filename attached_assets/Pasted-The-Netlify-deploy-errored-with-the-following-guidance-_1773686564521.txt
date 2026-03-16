@@ -1,0 +1,116 @@
+The Netlify deploy errored, with the following guidance provided:
+
+Relevant error lines
+- TypeScript type-only import errors: [line 55](#L55), [line 56](#L56)
+- Unused variable error: [line 57](#L57)
+- Build aborted because tsc returned non-zero: [line 58](#L58), [line 60](#L60), [line 64](#L64)
+
+Diagnosis
+- The build failed during TypeScript compilation. The compiler reports that ReactNode is a type and must be imported using a type-only import ([line 55](#L55) and [line 56](#L56)). This means the files import ReactNode as a value import instead of a type-only import, and your TypeScript configuration or compiler flags require type-only imports for type-only symbols.
+- Separately, src/pages/AIStylist.tsx has an unused local variable modelImage (TS6133) flagged as an error ([line 57](#L57)). Because noUnusedLocals is enabled in tsconfig, unused locals cause the build to fail.
+
+Cause
+- TypeScript 4.5+ enforces or recommends type-only imports when compiler options (like noUnusedLocals / importsNotUsedAsValues, or stricter module settings) detect a type being imported but not used as a value. Importing ReactNode with a normal import triggers TS1484.
+- The unused variable in AIStylist.tsx is causing TS6133 and failing the build due to strict lint/TS settings.
+
+Solution
+Make small code fixes, commit, and redeploy.
+
+1) Change ReactNode imports to type-only imports
+- Edit:
+  - src/context/CartContext.tsx: https://github.com/gokeeel/restyle/blob/main/src/context/CartContext.tsx
+  - src/context/WishlistContext.tsx: https://github.com/gokeeel/restyle/blob/main/src/context/WishlistContext.tsx
+
+Example change (before -> after):
+
+Before (likely):
+```ts
+import React, { createContext, ReactNode, useState } from "react";
+```
+
+After:
+```ts
+import React, { createContext, useState } from "react";
+import type { ReactNode } from "react";
+```
+
+Or, if you don’t need the default React import (depending on your JSX runtime), you can remove it and only import the types/values you need:
+```ts
+import { createContext, useState } from "react";
+import type { ReactNode } from "react";
+```
+
+Make this same change in both CartContext.tsx and WishlistContext.tsx.
+
+2) Fix the unused variable in AIStylist.tsx
+- Edit src/pages/AIStylist.tsx: https://github.com/gokeeel/restyle/blob/main/src/pages/AIStylist.tsx
+
+Options:
+- If modelImage is not needed, remove its declaration.
+- If it’s intended for future use, prefix with an underscore to silence the unused-locals error (e.g. rename to _modelImage) or actually use it in the component.
+- Example: remove the line that declares modelImage, or rename:
+```ts
+// remove or rename:
+const _modelImage = /* ... */;
+```
+
+3) Rebuild locally and push
+- Run locally to verify:
+  - npm run build
+  - or tsc -b && vite build
+- Commit and push the changes. Netlify will re-run the build and the TypeScript errors should be resolved.
+
+Notes
+- I didn’t suggest changing tsconfig to relax noUnusedLocals; it’s better to fix the code. If you prefer changing compiler rules instead, you can adjust tsconfig.json (e.g., set "noUnusedLocals": false), but that hides real issues.
+- If you still see import/type errors after these changes, ensure the files were saved and committed.
+
+The relevant error logs are:
+
+Line 0: build-image version: 207bd4d38e2cd3af6515aa37c5942e41499b616a (noble-new-builds)
+Line 1: buildbot version: 420ff06ebdfb3fd8215b1a0a158ab916a07fe5a9
+Line 2: Fetching cached dependencies
+Line 3: Failed to fetch cache, continuing with build
+Line 4: Starting to prepare the repo for build
+Line 5: No cached dependencies found. Cloning fresh repo
+Line 6: git clone --filter=blob:none https://github.com/gokeeel/restyle
+Line 7: Preparing Git Reference refs/heads/main
+Line 8: Installing dependencies
+Line 9: mise [36m~/.config/mise/config.toml[0m tools: [34mpython[0m@3.14.3
+Line 10: mise [36m~/.config/mise/config.toml[0m tools: [34mruby[0m@3.4.8
+Line 11: mise [36m~/.config/mise/config.toml[0m tools: [34mgo[0m@1.26.0
+Line 12: Downloading and installing node v22.22.1...
+Line 13: Downloading https://nodejs.org/dist/v22.22.1/node-v22.22.1-linux-x64.tar.xz...
+Line 45: [36m[1m​[22m[39m
+Line 46: [36m[1m❯ Context[22m[39m
+Line 47:   production
+Line 48: [96m[1m​[22m[39m
+Line 49: [96m[1mBuild command from Netlify app                                [22m[39m
+Line 50: [96m[1m────────────────────────────────────────────────────────────────[22m[39m
+Line 51: ​
+Line 52: [36m$ npm run build[39m
+Line 53: > restyle-app@0.0.0 build
+Line 54: > tsc -b && vite build
+Line 55: src/context/CartContext.tsx(1,47): error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'verba
+Line 56: src/context/WishlistContext.tsx(1,58): error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'v
+Line 57: src/pages/AIStylist.tsx(27,9): error TS6133: 'modelImage' is declared but its value is never read.
+Line 58: Failed during stage 'building site': Build script returned non-zero exit code: 2
+Line 59: [91m[1m​[22m[39m
+Line 60: [91m[1m"build.command" failed                                        [22m[39m
+Line 61: [91m[1m────────────────────────────────────────────────────────────────[22m[39m
+Line 62: ​
+Line 63:   [31m[1mError message[22m[39m
+Line 64:   Command failed with exit code 2: npm run build
+Line 65: ​
+Line 66:   [31m[1mError location[22m[39m
+Line 67:   In Build command from Netlify app:
+Line 68:   npm run build
+Line 69: ​
+Line 70:   [31m[1mResolved config[22m[39m
+Line 71:   build:
+Line 72:     command: npm run build
+Line 73:     commandOrigin: ui
+Line 74:     publish: /opt/build/repo/dist
+Line 75:     publishOrigin: ui
+Line 76: Build failed due to a user error: Build script returned non-zero exit code: 2
+Line 77: Failing build: Failed to build site
+Line 78: Finished processing build request in 16.006s

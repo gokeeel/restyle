@@ -23,9 +23,6 @@ const AIStylist = () => {
     "https://i.pinimg.com/1200x/25/2a/0d/252a0d87c71ed4b187dd7d3451447e51.jpg"
   ];
 
-  // Model image
-  const modelImage = "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400";
-
   const prevTop = () => {
     setCurrentTopIndex((prev) => (prev - 1 + tops.length) % tops.length);
   };

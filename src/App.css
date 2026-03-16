@@ -4144,3 +4144,194 @@ footer.site-footer h4 {
   color: #fff;
 }
 
+
+/* ===== TESTIMONIALS CAROUSEL ===== */
+.testimonials-section h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+.testimonials-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #FEEBEB #fff;
+}
+
+.testimonials-carousel::-webkit-scrollbar {
+  height: 5px;
+}
+
+.testimonials-carousel::-webkit-scrollbar-thumb {
+  background: #FEEBEB;
+  border-radius: 4px;
+}
+
+.testimonial-card {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #f0e0e0;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(164,19,60,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.testimonial-stars {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.testimonial-quote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  flex: 1;
+  font-style: italic;
+}
+
+.testimonial-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a4133c;
+}
+
+/* ===== IMPACT STATS BANNER ===== */
+.impact-stats-banner {
+  background: #111;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 40px 40px;
+}
+
+.impact-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 60px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.impact-stat:last-child {
+  border-right: none;
+}
+
+.impact-number {
+  font-size: 36px;
+  font-weight: 900;
+  color: #FEEBEB;
+  letter-spacing: -1px;
+}
+
+.impact-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== AS SEEN IN ===== */
+.as-seen-in-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.press-logos-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.press-logo-tile {
+  background: #f5f5f5;
+  color: #555;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+  text-transform: uppercase;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* ===== QUALITY CHECKED BADGE ===== */
+.quality-checked-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(22, 163, 74, 0.9);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  z-index: 2;
+}
+
+/* ===== PRODUCT DETAIL TRUST BADGES ===== */
+.pd-trust-badges {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.pd-trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f8f8;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  min-width: 140px;
+}
+
+.pd-trust-badge i {
+  color: #a4133c;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .impact-stats-banner {
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 20px;
+  }
+  .impact-stat {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 0;
+    width: 100%;
+  }
+  .impact-stat:last-child {
+    border-bottom: none;
+  }
+  .testimonial-card {
+    flex: 0 0 240px;
+  }
+}
