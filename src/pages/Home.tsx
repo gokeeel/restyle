@@ -12,6 +12,22 @@ const conditionColor: Record<string, string> = {
   'Fair': '#9ca3af',
 };
 
+const genderLabel: Record<string, string> = {
+  women: 'Women',
+  men: 'Men',
+  unisex: 'Unisex',
+};
+
+const CATEGORIES = [
+  { label: 'Jackets & Coats', value: 'Jackets', img: 'https://images.unsplash.com/photo-1548883354-94bcfe321cbb?w=400&q=80' },
+  { label: 'Dresses', value: 'Dresses', img: 'https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=400&q=80' },
+  { label: 'Sweatshirts', value: 'Tops', img: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=400&q=80' },
+  { label: 'Tops', value: 'Tops', img: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=80' },
+  { label: 'Trousers', value: 'Pants', img: 'https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=400&q=80' },
+  { label: 'Jeans', value: 'Pants', img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80' },
+  { label: 'Skirts', value: 'Skirts', img: 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=400&q=80' },
+];
+
 const Home = () => {
   const navigate = useNavigate();
   const { toggleWishlist, isWishlisted } = useWishlist();
@@ -63,6 +79,11 @@ const Home = () => {
           style={{ background: conditionColor[item.condition] || '#888' }}>
           {item.condition}
         </span>
+        {item.gender && (
+          <span className={`product-card-gender-tag gender-${item.gender}`}>
+            {genderLabel[item.gender]}
+          </span>
+        )}
         <button
           className={`product-card-heart ${isWishlisted(item.id) ? 'wishlisted' : ''}`}
           onClick={e => { e.stopPropagation(); toggleWishlist(item.id); }}
@@ -92,16 +113,13 @@ const Home = () => {
     <>
       <Header />
 
+      {/* SECOND NAVIGATION — Women & Men only */}
       <nav className="sub-nav">
         <Link to="/marketplace?gender=women">Women</Link>
         <Link to="/marketplace?gender=men">Men</Link>
-        <Link to="/marketplace">Designer</Link>
-        <Link to="/marketplace">New In</Link>
-        <Link to="/marketplace">Premium</Link>
-        <Link to="/marketplace">Brand New</Link>
-        <Link to="/marketplace">Clearance</Link>
       </nav>
 
+      {/* SEARCH SECTION */}
       <section className="search-bar">
         <h2>WOMEN</h2>
         <div className="search-box">
@@ -115,6 +133,7 @@ const Home = () => {
         </Link>
       </section>
 
+      {/* HERO */}
       <section className="hero">
         <img src={bannerImages[currentBanner]} className="hero-img" alt="ReStyle Banner" />
         <div className="hero-overlay"></div>
@@ -126,11 +145,10 @@ const Home = () => {
         </div>
         <div className="banner-dots">
           {bannerImages.map((_, index) => (
-            <span
-              key={index}
+            <span key={index}
               className={`banner-dot ${currentBanner === index ? 'active' : ''}`}
-              onClick={() => goToSlide(index)}
-            ></span>
+              onClick={() => goToSlide(index)}>
+            </span>
           ))}
         </div>
         <div className="hero-content">
@@ -140,40 +158,24 @@ const Home = () => {
         </div>
       </section>
 
+      {/* IMAGE CATEGORIES — all clickable */}
       <section className="section categories-section">
         <h2>WOMEN'S CATEGORIES</h2>
         <div className="category-grid">
-          <div className="category-card">
-            <img src="https://i.pinimg.com/1200x/a6/84/89/a684897fc592bd30f76626a4406d6aba.jpg" alt="Jackets & Coats" />
-            <p>Jackets & Coats</p>
-          </div>
-          <div className="category-card">
-            <img src="https://i.pinimg.com/1200x/25/2a/0d/252a0d87c71ed4b187dd7d3451447e51.jpg" alt="Dresses" />
-            <p>Dresses</p>
-          </div>
-          <div className="category-card">
-            <img src="https://i.pinimg.com/736x/9e/89/ad/9e89ad8075b8f24357adb71c7a901d09.jpg" alt="Jumpers" />
-            <p>Sweatshirts</p>
-          </div>
-          <div className="category-card">
-            <img src="https://i.pinimg.com/736x/8e/06/fe/8e06fedd9f92e83b0901812c03b1dd83.jpg" alt="Tops" />
-            <p><Link to="/tops" style={{textDecoration:'none',color:'inherit'}}>Tops</Link></p>
-          </div>
-          <div className="category-card">
-            <img src="https://i.pinimg.com/736x/1b/7f/6c/1b7f6ce41319b52ccebe58d95f103a21.jpg" alt="Trousers" />
-            <p>Trousers</p>
-          </div>
-          <div className="category-card">
-            <img src="https://i.pinimg.com/1200x/23/d2/17/23d217e3397d6dba6e1e441dfda973a0.jpg" alt="Jeans" />
-            <p>Jeans</p>
-          </div>
-          <div className="category-card">
-            <img src="https://i.pinimg.com/736x/b5/61/80/b561809a3150c1952f57730d8774d622.jpg" alt="Skirts" />
-            <p>Skirts</p>
-          </div>
+          {CATEGORIES.map(cat => (
+            <Link
+              key={cat.label}
+              to={`/marketplace?category=${encodeURIComponent(cat.value)}`}
+              className="category-card"
+            >
+              <img src={cat.img} alt={cat.label} />
+              <p>{cat.label}</p>
+            </Link>
+          ))}
         </div>
       </section>
 
+      {/* NEW IN */}
       {newInItems.length > 0 && (
         <section className="section home-curated-section">
           <div className="curated-header">
@@ -186,6 +188,7 @@ const Home = () => {
         </section>
       )}
 
+      {/* TRENDING BRANDS */}
       <section className="section home-curated-section">
         <h2>TRENDING BRANDS</h2>
         <div className="trending-brands-row">
@@ -201,6 +204,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* MOST LOVED */}
       {mostLovedItems.length > 0 && (
         <section className="section home-curated-section">
           <div className="curated-header">
@@ -213,6 +217,7 @@ const Home = () => {
         </section>
       )}
 
+      {/* MARKETPLACE CTA */}
       <div className="home-marketplace-cta">
         <div>
           <h2>Browse the Marketplace</h2>
@@ -221,12 +226,13 @@ const Home = () => {
         <Link to="/marketplace" className="home-cta-btn">Shop Now →</Link>
       </div>
 
+      {/* CLOSET SECTION */}
       <section className="closet-section">
         <div className="closet-with-glass-container">
           <div className="glass-cards-column glass-cards-left">
             <div className={`glass-card ${hoveredCard === 'add-clothes' ? 'glass-card-visible' : 'glass-card-hidden'}`}>
               <h3>Snap it. Upload it. Own it.</h3>
-              <p>Turn your wardrobe into a digital space where every top, dress, and "I forgot I had this?!" moment lives. Organize, tag, and track your fits, and finally see what you actually wear.</p>
+              <p>Turn your wardrobe into a digital space where every top, dress, and "I forgot I had this?!" moment lives.</p>
               <blockquote className="glass-card-quote">"No more 'I have nothing to wear' drama."</blockquote>
             </div>
             <div className={`glass-card ${hoveredCard === 'create-idea' ? 'glass-card-visible' : 'glass-card-hidden'}`}>
@@ -241,8 +247,7 @@ const Home = () => {
               <Link to="/wardrobe" className="closet-action add-clothes"
                 onMouseEnter={() => setHoveredCard('add-clothes')}
                 onMouseLeave={() => setHoveredCard(null)}>
-                <i className="fa-solid fa-shirt"></i>
-                Add Clothes
+                <i className="fa-solid fa-shirt"></i> Add Clothes
               </Link>
             </div>
             <div className="closet-card">
@@ -250,14 +255,12 @@ const Home = () => {
               <Link to="/ai-stylist" className="closet-action action-normal"
                 onMouseEnter={() => setHoveredCard('create-idea')}
                 onMouseLeave={() => setHoveredCard(null)}>
-                <i className="fa-solid fa-wand-magic-sparkles"></i>
-                Create Idea
+                <i className="fa-solid fa-wand-magic-sparkles"></i> Create Idea
               </Link>
               <Link to="/wardrobe" className="closet-action action-normal"
                 onMouseEnter={() => setHoveredCard('schedule-ootd')}
                 onMouseLeave={() => setHoveredCard(null)}>
-                <i className="fa-solid fa-calendar-days"></i>
-                Schedule OOTD
+                <i className="fa-solid fa-calendar-days"></i> Schedule OOTD
               </Link>
             </div>
             <div className="closet-card">
@@ -265,86 +268,54 @@ const Home = () => {
               <Link to="/clearout" className="closet-action action-normal"
                 onMouseEnter={() => setHoveredCard('sell-item')}
                 onMouseLeave={() => setHoveredCard(null)}>
-                <i className="fa-solid fa-bag-shopping"></i>
-                Sell an Item
+                <i className="fa-solid fa-bag-shopping"></i> Sell an Item
               </Link>
             </div>
           </div>
           <div className="glass-cards-column glass-cards-right">
             <div className={`glass-card ${hoveredCard === 'schedule-ootd' ? 'glass-card-visible' : 'glass-card-hidden'}`}>
               <h3>Plan Your Slay</h3>
-              <p>Plan your outfits ahead so mornings feel calm, not chaotic. Pick your looks for the week, match them to events, and step out knowing the vibe is already handled.</p>
+              <p>Plan your outfits ahead so mornings feel calm, not chaotic. Step out knowing the vibe is handled.</p>
               <blockquote className="glass-card-quote">"Wake up. Get dressed. Glow."</blockquote>
             </div>
             <div className={`glass-card ${hoveredCard === 'sell-item' ? 'glass-card-visible' : 'glass-card-hidden'}`}>
               <h3>Closet Clean Girl Move</h3>
-              <p>That dress you wore once? She deserves a second life. List directly from your closet, earn extra cash, and make space for new energy — sustainably.</p>
+              <p>That dress you wore once? She deserves a second life. List directly from your closet.</p>
               <blockquote className="glass-card-quote">"Declutter your closet. Upgrade your wallet."</blockquote>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <h2>Trending Brands</h2>
-        <div className="brands">
-          <span>Calvin Klein</span>
-          <span>Tommy Hilfiger</span>
-          <span>Ganni</span>
-          <span>Reformation</span>
-          <span>Zara</span>
-          <span>H&M</span>
-        </div>
-      </section>
-
-      <section className="section restyle-features">
-        <h2>SMART FEATURES YOU CAN'T RESIST</h2>
-        <div className="features-grid">
-          <div className="feature-card">
-            <img src="https://i.pinimg.com/736x/f3/e5/a2/f3e5a281a4bd81001baabf053f3545b6.jpg" alt="Virtual Fitting Room" />
-            <h3>Virtual try-on</h3>
-            <p>Try outfits virtually before buying. Find your perfect fit instantly.</p>
-            <Link to="/virtual-tryon" className="feature-btn">Try Now</Link>
-          </div>
-          <div className="feature-card">
-            <img src="https://i.pinimg.com/1200x/b5/25/75/b52575dab0670fb1ed07dbd8fd50f01c.jpg" alt="Wardrobe Manager" />
-            <h3>Wardrobe Manager</h3>
-            <p>Your wardrobe, reimagined. Plan outfits and track your style.</p>
-            <Link to="/wardrobe" className="feature-btn">Try Now</Link>
-          </div>
-          <div className="feature-card">
-            <img src="https://i.pinimg.com/736x/ba/92/c3/ba92c3aaab14d0d9d91d32467e96e8ae.jpg" alt="AI Stylist" />
-            <h3>AI Stylist</h3>
-            <p>Let AI style you. Discover looks that match your vibe.</p>
-            <Link to="/ai-stylist-chat" className="feature-btn">Try Now</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="cta">
-        <h2>Got too many clothes?</h2>
-        <p>Clear space and earn money by selling your items</p>
-        <Link to="/clearout">START CLEAROUT</Link>
-      </section>
-
-      <section className="section">
+      {/* WHY CHOOSE */}
+      <section className="section why-choose-section">
         <h2>WHY CHOOSE ReStyle?</h2>
-        <div className="features">
-          <div className="feature-box">
+        <div className="why-choose-grid">
+          <div className="why-card">
+            <div className="why-card-icon">
+              <i className="fa-solid fa-shield-halved"></i>
+            </div>
             <h3>Quality Assured</h3>
-            <p>Every item is checked before sale.</p>
+            <p>Every item is inspected and verified before it goes live on our platform.</p>
           </div>
-          <div className="feature-box">
+          <div className="why-card">
+            <div className="why-card-icon">
+              <i className="fa-solid fa-hand-sparkles"></i>
+            </div>
             <h3>Hassle Free</h3>
-            <p>We handle photos, pricing & shipping.</p>
+            <p>We handle photos, pricing, and shipping — you just sit back and earn.</p>
           </div>
-          <div className="feature-box">
+          <div className="why-card">
+            <div className="why-card-icon">
+              <i className="fa-solid fa-leaf"></i>
+            </div>
             <h3>Eco Friendly</h3>
-            <p>Give clothes a second life.</p>
+            <p>Give clothes a second life and help reduce fashion's impact on the planet.</p>
           </div>
         </div>
       </section>
 
+      {/* SERVICE BAR */}
       <div className="service-info">
         <div className="service-item">
           <i className="fa-solid fa-rotate-left"></i>
@@ -362,33 +333,46 @@ const Home = () => {
         </div>
       </div>
 
+      {/* TESTIMONIAL */}
       <section className="testimonial">
-        <h2>What Our Customers Say</h2>
-        <p>"Amazing quality and super easy shopping experience!"</p>
+        <div className="testimonial-inner">
+          <i className="fa-solid fa-quote-left testimonial-quote-icon"></i>
+          <p>"Amazing quality and super easy shopping experience. Found my favourite jacket for half the price!"</p>
+          <span className="testimonial-author">— Priya, Mumbai</span>
+        </div>
       </section>
 
-      <footer>
-        <div className="footer-grid">
-          <div>
-            <h4>Shop</h4>
-            <Link to="/marketplace?gender=women">Women</Link>
-            <Link to="/marketplace?gender=men">Men</Link>
-            <Link to="/marketplace">Clearance</Link>
+      {/* FOOTER */}
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <span className="footer-logo">ReStyle</span>
+            <p>India's favourite pre-loved fashion marketplace. Sustainable, stylish, affordable.</p>
           </div>
-          <div>
-            <h4>Clearout</h4>
-            <Link to="/sell">Sell Items</Link>
-            <Link to="/marketplace">Brand Checker</Link>
-            <Link to="/clearout">Return Bag</Link>
-          </div>
-          <div>
-            <h4>Support</h4>
-            <a href="#">Help</a>
-            <a href="#">Contact</a>
-            <a href="#">Shipping</a>
+          <div className="footer-links-group">
+            <div className="footer-col">
+              <h4>Shop</h4>
+              <Link to="/marketplace?gender=women">Women</Link>
+              <Link to="/marketplace?gender=men">Men</Link>
+              <Link to="/marketplace">All Items</Link>
+            </div>
+            <div className="footer-col">
+              <h4>Sell</h4>
+              <Link to="/sell">List an Item</Link>
+              <Link to="/clearout">Clear Out</Link>
+              <Link to="/dashboard">Dashboard</Link>
+            </div>
+            <div className="footer-col">
+              <h4>Support</h4>
+              <a href="#">Help Centre</a>
+              <a href="#">Contact Us</a>
+              <a href="#">Shipping Info</a>
+            </div>
           </div>
         </div>
-        <p className="copy">© 2026 ReStyle | For Educational Use</p>
+        <div className="footer-bottom">
+          <p>© 2026 ReStyle — For Educational Use</p>
+        </div>
       </footer>
     </>
   );

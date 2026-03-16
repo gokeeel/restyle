@@ -19,6 +19,12 @@ const conditionColor: Record<string, string> = {
   'Fair': '#9ca3af',
 };
 
+const genderLabel: Record<string, string> = {
+  women: 'Women',
+  men: 'Men',
+  unisex: 'Unisex',
+};
+
 type SortOption = 'newest' | 'price-asc' | 'price-desc';
 
 const Marketplace = () => {
@@ -43,6 +49,8 @@ const Marketplace = () => {
     if (q) setSearchQ(q);
     const g = searchParams.get('gender');
     if (g) setGender(g === 'women' ? 'Women' : g === 'men' ? 'Men' : 'All');
+    const cat = searchParams.get('category');
+    if (cat) setCategory(cat);
   }, [searchParams]);
 
   useEffect(() => {
@@ -222,6 +230,11 @@ const Marketplace = () => {
                           style={{ background: conditionColor[item.condition] || '#888' }}>
                           {item.condition}
                         </span>
+                        {item.gender && (
+                          <span className={`product-card-gender-tag gender-${item.gender}`}>
+                            {genderLabel[item.gender]}
+                          </span>
+                        )}
                         <button
                           className={`product-card-heart ${isWishlisted(item.id) ? 'wishlisted' : ''}`}
                           onClick={e => { e.stopPropagation(); toggleWishlist(item.id); }}
@@ -235,6 +248,7 @@ const Marketplace = () => {
                         <h3 className="product-card-title">{item.title}</h3>
                         <div className="product-card-meta">
                           <span>Size: {item.size}</span>
+                          <span className="product-card-color-dot" title={item.color}></span>
                         </div>
                         <div className="product-card-footer">
                           <span className="product-card-price">₹{item.price.toLocaleString()}</span>

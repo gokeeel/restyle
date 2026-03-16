@@ -3915,3 +3915,232 @@ body {
   }
 }
 
+/* ===== GENDER TAG ON PRODUCT CARDS ===== */
+.product-card-gender-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.gender-women {
+  background: #FEEBEB;
+  color: #c0374f;
+  border: 1px solid #f5c2c9;
+}
+
+.gender-men {
+  background: #e8f0fe;
+  color: #1a56db;
+  border: 1px solid #c3d7fc;
+}
+
+.gender-unisex {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* ===== CATEGORY CARD AS LINK ===== */
+a.category-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s;
+}
+
+a.category-card:hover {
+  transform: translateY(-4px);
+}
+
+a.category-card img {
+  transition: box-shadow 0.2s;
+}
+
+a.category-card:hover img {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* ===== WHY CHOOSE SECTION ===== */
+.why-choose-section h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.why-card {
+  background: #fff;
+  border: 1px solid #f0e4e4;
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.why-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+
+.why-card-icon {
+  width: 60px;
+  height: 60px;
+  background: #FEEBEB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.why-card-icon i {
+  font-size: 24px;
+  color: #c0374f;
+}
+
+.why-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .why-choose-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== TESTIMONIAL ===== */
+.testimonial {
+  background: #FEEBEB;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.testimonial-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.testimonial-quote-icon {
+  font-size: 32px;
+  color: #c0374f;
+  opacity: 0.4;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.testimonial-inner p {
+  font-size: 18px;
+  font-style: italic;
+  color: #333;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.testimonial-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+}
+
+/* ===== SITE FOOTER ===== */
+.site-footer {
+  background: #111;
+  color: #ccc;
+}
+
+.footer-inner {
+  display: flex;
+  gap: 60px;
+  padding: 48px 40px 32px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  flex: 1 1 220px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+  max-width: 220px;
+}
+
+.footer-links-group {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: #888;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  border-top: 1px solid #222;
+  padding: 16px 40px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Override old footer styles for home page */
+footer.site-footer a {
+  color: #888;
+}
+
+footer.site-footer h4 {
+  color: #fff;
+}
+
